@@ -20,9 +20,10 @@ prepare() {
   need_hooks
 }
 
-# The browsers run in the Playwright image matching the installed runner, so screenshots render
-# the same on every machine; the runner stays on the host and the playground with it. The
-# image tag is read from the installed package, never written here.
+# The browsers run in the Playwright image matching the installed runner; the runner stays on the
+# host and the playground with it. The image tag is read from the installed package, never
+# written here. The platform is pinned to amd64, so every host renders screenshots with the same
+# image; an arm64 host emulates it.
 # Docker picks the host port, so two checkouts can run the suite at once; ZELLIGE_BROWSER_PORT
 # fixes it instead.
 browser_suite() {
@@ -32,7 +33,7 @@ browser_suite() {
   name="zellige-core-browsers-$$"
 
   step "Starting Playwright ${version}'s browsers in Docker"
-  docker run --detach --rm --init --ipc=host --name "$name" \
+  docker run --detach --rm --init --ipc=host --platform linux/amd64 --name "$name" \
     --publish "127.0.0.1:${ZELLIGE_BROWSER_PORT:-}:3555" \
     --volume zellige-core-npm:/root/.npm \
     --volume "$PWD/tests/ui/fonts.conf:/etc/fonts/local.conf:ro" \
