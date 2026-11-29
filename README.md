@@ -54,7 +54,8 @@ re-themes its focus ring too, unless `--zl-focus` is set.
 
 ## Working on it
 
-Needs Node 24 or newer and Docker, which runs the browsers.
+Needs Node 24 or newer and Docker, which runs the browsers. Docker must be able to run
+`linux/amd64` images; on Apple Silicon that means Docker Desktop's Rosetta emulation.
 
 ```bash
 ./run          # installs and lists the scenarios

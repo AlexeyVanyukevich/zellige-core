@@ -220,6 +220,11 @@ on exit. Docker publishes the container's port 3555 on a free loopback port for 
 checkouts can run the suite at once; `ZELLIGE_BROWSER_PORT`, when set, fixes the host port
 instead. The run prints the endpoint it got.
 
+The container runs with `--platform linux/amd64`, fixed in `run` with no override. Every baseline
+in `tests/ui/__screenshots__/` is rendered by the amd64 image, so an arm64 or an x86-64 host
+compares the same rendering. An arm64 host emulates the image, which on Apple Silicon is Docker
+Desktop's Rosetta emulation.
+
 The suite always starts its own Vite in the tree under test, on a free loopback port picked for
 each run, or on `ZELLIGE_PLAYGROUND_PORT` when that is set, and never reuses a running server. A
 playground left open in another checkout, `./run dev` on 5180 included, therefore cannot be the
