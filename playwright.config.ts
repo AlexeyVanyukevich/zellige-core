@@ -41,7 +41,14 @@ export default defineConfig({
     ...(browsers ? { connectOptions: { wsEndpoint: browsers, exposeNetwork: '<loopback>' } } : {}),
   },
   projects: [
-    { name: 'ui', testDir: './tests/ui', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', testDir: './tests/ui', use: { ...devices['Desktop Chrome'] } },
+    // WebKit has its own baselines: it renders at twice the scale and draws its own pixels.
+    {
+      name: 'webkit',
+      testDir: './tests/ui',
+      snapshotPathTemplate: '{testDir}/__screenshots__/webkit/{arg}{ext}',
+      use: { ...devices['Desktop Safari'] },
+    },
     // The package as npm would ship it; no page, so no browser is opened.
     { name: 'package', testDir: './tests/integration' },
   ],

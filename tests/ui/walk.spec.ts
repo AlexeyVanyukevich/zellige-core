@@ -57,7 +57,7 @@ const FIXTURES: Fixture[] = [
   },
   {
     // While focus is inside the iframe, the page's focused element is the iframe itself, and in
-    // Chromium it does not match :focus-visible.
+    // both Chromium and WebKit it does not match :focus-visible.
     label: 'iframe',
     html: '<button>One</button><iframe title="Frame" srcdoc="<button>Inner</button>"></iframe><button>After</button>',
     limit: 10,
