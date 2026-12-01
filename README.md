@@ -60,7 +60,7 @@ Needs Node 24 or newer and Docker, which runs the browsers. Docker must be able 
 ```bash
 ./run          # installs and lists the scenarios
 ./run dev      # the playground: every contract file, in every theme, at http://127.0.0.1:5180
-./run test     # the browser suite, in the Playwright image; arguments go to playwright test
+./run test     # the browser suite, in Chromium and WebKit, in the Playwright image; arguments go to playwright test
 ./run check    # formatting, types, lint, markup, then the browser suite
 ```
 
