@@ -231,9 +231,10 @@ playground left open in another checkout, `./run dev` on 5180 included, therefor
 page a run loads. `server.spec.ts` guards this through the `x-zellige-root` header.
 
 The container mounts `tests/ui/fonts.conf` read-only at `/etc/fonts/local.conf`, so `system-ui`
-and `sans-serif` resolve to Liberation Sans there. The image's own `system-ui` face has no bold,
-which made every `font-weight: 600` render at 400 in the kit themes. Liberation Sans has no 600
-face, so 600 renders at its Bold, 700. `serif` and `monospace` are left alone.
+and `sans-serif` resolve to Liberation Sans there, and `serif` to Liberation Serif. The image's own
+`system-ui` and `serif` faces have no bold, which made every `font-weight: 600` render at 400 in
+the kit themes and in the Sample themes' serif stack. Neither Liberation face has a 600 face, so
+600 renders at its Bold, 700. `monospace` is left alone.
 
 Three Playwright projects: `chromium` and `webkit`, both over `tests/ui/`, and `package`
 (`tests/integration/`, no browser). Every test in `tests/ui/` runs in both browsers. WebKit is
@@ -276,10 +277,7 @@ Screenshots run only through `./run test`: without `ZELLIGE_BROWSER_WS` the spec
 Chromium baselines live in `tests/ui/__screenshots__/` and WebKit's in
 `tests/ui/__screenshots__/webkit/`, twice the pixel size, with no platform in their names.
 `./run test --update-snapshots` remakes the ones that differ; add `--project webkit` for WebKit's.
-The Sample theme's `serif` stack has no semibold face in the image's WebKit. The 20
-`weight.spec.ts` tests of the Sample themes mark that with `test.fail`. The Sample WebKit baselines
-with semibold text show it too and are committed as rendered, with no mark. Each baseline must be
-looked at before it is committed; the scans cannot judge the look.
+Each baseline must be looked at before it is committed; the scans cannot judge the look.
 
 ## Releasing
 
