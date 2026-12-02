@@ -16,15 +16,7 @@ for (const theme of THEMES) {
   for (const { component, locate, open } of WEIGHTS) {
     test(`${component} text at weight 600 is wider than at 400 in the ${theme.label} theme`, async ({
       page,
-      browserName,
     }) => {
-      // The Sample theme's `Georgia, 'DejaVu Serif', serif` stack resolves, in the image's WebKit,
-      // to a face with no bold: `tests/ui/fonts.conf` aliases only system-ui and sans-serif. Only
-      // the width comparison fails; the computed weight is still 600.
-      test.fail(
-        browserName === 'webkit' && theme.stylesheet !== undefined,
-        'The Sample theme serif stack has no semibold face in the image WebKit, so 600 renders as 400',
-      )
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await openPlayground(page, theme, component)
       if (open) await openDialog(page, open, 'pointer')
