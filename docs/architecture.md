@@ -98,7 +98,12 @@ The files are the documentation of the markup; this section gives their rules, n
   an `aria-label`. Every `table` and `pre` sits alone in
   `<div class="zl-prose__scroll" role="group" tabindex="0" aria-label="Table|Code block">`, and
   the wrapper always has `tabindex="0"`: the binding never drops it, so its markup never differs
-  from the contract.
+  from the contract. A labelled `<section>` was considered and rejected: it has the role
+  `region`, a landmark, so the repeated `Table` and `Code block` names fail `unique-landmark`
+  unless numbered, which changes text every binding renders, and one landmark per table or code
+  block crowds a screen reader's landmark list. In a binding, `jsx-a11y/no-noninteractive-tabindex`
+  and `jsx-a11y/prefer-tag-over-role` fire on the wrapper; that is expected, and both are
+  disabled with one comment on that one element.
 - **Loading's root is an `output`, with no `role` attribute.** Its implicit role is `status`, and
   it is the native element for that role: a `div` with `role="status"` fails
   `jsx-a11y/prefer-tag-over-role` in a binding. Notice's info tone stays a `div` with
