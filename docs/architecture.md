@@ -248,6 +248,10 @@ and `sans-serif` resolve to Liberation Sans there, and `serif` to Liberation Ser
 the kit themes and in the Sample themes' serif stack. Neither Liberation face has a 600 face, so
 600 renders at its Bold, 700. `monospace` is left alone.
 
+The container is started with `MSYS_NO_PATHCONV=1`, set on that one `docker run`: Git Bash on
+Windows would otherwise rewrite the container paths of its volumes, and the font file would not be
+where the image reads it.
+
 Three Playwright projects: `chromium` and `webkit`, both over `tests/ui/`, and `package`
 (`tests/integration/`, no browser). Every test in `tests/ui/` runs in both browsers. WebKit is
 Playwright's Linux build in the image and runs at `deviceScaleFactor` 2 (`Desktop Safari`), where

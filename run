@@ -33,7 +33,8 @@ browser_suite() {
   name="zellige-core-browsers-$$"
 
   step "Starting Playwright ${version}'s browsers in Docker"
-  docker run --detach --rm --init --ipc=host --platform linux/amd64 --name "$name" \
+  # Git Bash would rewrite the volumes' container paths into Windows ones.
+  MSYS_NO_PATHCONV=1 docker run --detach --rm --init --ipc=host --platform linux/amd64 --name "$name" \
     --publish "127.0.0.1:${ZELLIGE_BROWSER_PORT:-}:3555" \
     --volume zellige-core-npm:/root/.npm \
     --volume "$PWD/tests/ui/fonts.conf:/etc/fonts/local.conf:ro" \
