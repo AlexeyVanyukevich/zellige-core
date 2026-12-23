@@ -1,8 +1,8 @@
-import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { ask } from 'charter/core/lib'
 
 const root = join(import.meta.dirname, '../..')
 
@@ -18,12 +18,9 @@ const SHIPPED = [
 const ALWAYS = new Set(['package.json', 'README.md'])
 
 test('the package ships the tokens, the stylesheets and the contract, and nothing else', () => {
-  const [pack] = JSON.parse(
-    execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
-      cwd: root,
-      encoding: 'utf8',
-    }),
-  ) as { files: { path: string }[] }[]
+  const answer = ask('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: root })
+  expect(answer?.status, answer?.stderr).toBe(0)
+  const [pack] = JSON.parse(answer?.stdout ?? '') as { files: { path: string }[] }[]
 
   const files = (pack?.files ?? [])
     .map(({ path }) => path)
