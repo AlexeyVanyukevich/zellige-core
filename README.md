@@ -57,6 +57,11 @@ re-themes its focus ring too, unless `--zl-focus` is set.
 Needs Node 24 or newer and Docker, which runs the browsers. Docker must be able to run
 `linux/amd64` images; on Apple Silicon that means Docker Desktop's Rosetta emulation.
 
+On Windows, run `./run` from Git Bash. A checkout made before `.gitattributes` was added may
+still hold CRLF line ends, which fail the formatting check. Commit or set aside all changes until
+`git status` is clean, then run `git rm -rq --cached . && git reset --hard`. Each old checkout or
+worktree needs this once.
+
 ```bash
 ./run          # installs and lists the scenarios
 ./run dev      # the playground: every contract file, in every theme, at http://127.0.0.1:5180
