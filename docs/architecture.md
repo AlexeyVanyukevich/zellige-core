@@ -289,7 +289,7 @@ hand, and a test fails when a contract file has no row, a row has no contract fi
 contract files has no count word.
 
 `tests/ui/known.ts` lists accessibility failures left out of the scan, one selector in one theme
-and one browser each, every one with the key of its ZLC task on the board.
+and one browser each, every one with a reason saying in words what fails.
 
 Screenshots run only through `./run test`: without `ZELLIGE_BROWSER_WS` the spec skips itself.
 Chromium baselines live in `tests/ui/__screenshots__/` and WebKit's in
