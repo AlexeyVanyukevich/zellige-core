@@ -83,3 +83,46 @@
     </div>
   </div>
 </div>
+
+<!-- example: tab-with-mark -->
+<div class="zl-tabs">
+  <div
+    class="zl-tabs__list"
+    id="tabs-mark"
+    role="tablist"
+    aria-label="Review"
+    aria-orientation="horizontal"
+  >
+    <button
+      type="button"
+      class="zl-tabs__tab"
+      role="tab"
+      id="tabs-mark-tab-spec"
+      aria-controls="tabs-mark-panel-spec"
+      aria-selected="true"
+      tabindex="0"
+    >
+      Spec
+    </button>
+    <button
+      type="button"
+      class="zl-tabs__tab"
+      role="tab"
+      id="tabs-mark-tab-approvals"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Approvals
+      <span class="zl-tabs__mark"><span class="zl-visually-hidden">waiting for you</span></span>
+    </button>
+  </div>
+  <div
+    class="zl-tabs__panel"
+    role="tabpanel"
+    id="tabs-mark-panel-spec"
+    aria-labelledby="tabs-mark-tab-spec"
+    tabindex="0"
+  >
+    <p>The design, written and approved before any code.</p>
+  </div>
+</div>

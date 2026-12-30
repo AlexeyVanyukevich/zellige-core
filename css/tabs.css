@@ -10,6 +10,7 @@
 
   .zl-tabs__list {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--zl-space-1);
     border-block-end: 1px solid var(--zl-line);
   }
@@ -38,6 +39,18 @@
   .zl-tabs__tab[aria-selected='true'] {
     border-block-end-color: var(--zl-accent);
     color: var(--zl-ink);
+  }
+
+  /* A dot after the label marks a tab that holds something waiting; its words are the
+     application's, in a visually hidden child, so the dot is never the only signal. */
+  .zl-tabs__mark {
+    display: inline-block;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-inline-start: var(--zl-space-2);
+    border-radius: 50%;
+    background: var(--zl-warning);
+    vertical-align: middle;
   }
 
   .zl-tabs__panel {
