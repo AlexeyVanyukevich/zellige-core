@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { THEMES } from '../../playground/themes'
 import { openFixture } from './fixture'
 import { openPlayground } from './playground'
+import { SCROLLING_CAPTION } from './table.data'
 import { walk } from './walk'
 
 interface Indicator {
@@ -74,6 +75,11 @@ for (const theme of THEMES) {
       ['left', 'wrapped'],
       `the walk ended ${ending}${element ? ` at ${element}` : ''} after ${reached.length} elements`,
     ).toContain(ending)
+    // The table's scroll wrapper is a tab stop of its own, named by its caption.
+    expect(
+      reached.some(({ label }) => label.includes(`[role=group] "${SCROLLING_CAPTION}`)),
+      'the walk reached the group named by the scrolling table caption',
+    ).toBe(true)
     const seen: Indicator[] = reached.map(({ label, value }) => ({ name: label, ...value }))
 
     expect(seen.length).toBeGreaterThan(0)
