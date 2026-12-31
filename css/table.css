@@ -1,0 +1,60 @@
+@layer zl.tokens, zl.base, zl.components;
+
+/* Every selector is rooted in a `.zl-table` class, so loading the kit restyles no table an
+   application did not mark. The cells are reached by element inside the class, as the kit has no
+   class for each of them. The figure rules name more than the base cell rules, so they win
+   whatever the order of the two. */
+@layer zl.components {
+  .zl-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--zl-ink);
+  }
+
+  .zl-table__caption {
+    caption-side: top;
+    padding-block: 0 var(--zl-space-2);
+    text-align: start;
+    font-weight: 600;
+  }
+
+  .zl-table > thead > tr > :is(th, td),
+  .zl-table > tbody > tr > :is(th, td) {
+    padding: var(--zl-space-2) var(--zl-space-3);
+    /* Prose borders and fills every cell inside it: a table there keeps its own look. */
+    border: 0;
+    border-block-end: 1px solid var(--zl-line);
+    background: none;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .zl-table > thead > tr > th {
+    border-block-end-color: var(--zl-line-strong);
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+
+  .zl-table > tbody > tr > th[scope='row'] {
+    font-weight: 600;
+  }
+
+  .zl-table--compact > thead > tr > :is(th, td),
+  .zl-table--compact > tbody > tr > :is(th, td) {
+    padding: var(--zl-space-1) var(--zl-space-2);
+    font-size: var(--zl-text-sm);
+  }
+
+  .zl-table > thead > tr > .zl-table__figure,
+  .zl-table > tbody > tr > .zl-table__figure {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The optional wrapper of a table wider than its container. Its focus indicator is the base
+     layer's. */
+  .zl-table__scroll {
+    overflow-x: auto;
+    contain: inline-size;
+  }
+}

@@ -17,6 +17,7 @@ export const contractRows: ContractRow[] = [
   { file: 'prose.html', readme: 'Prose', architecture: 'Prose' },
   { file: 'radio.html', readme: 'Radio group', architecture: 'the radio group' },
   { file: 'status.html', readme: 'Empty / Loading / Trouble', architecture: 'the status states' },
+  { file: 'table.html', readme: 'Table', architecture: 'Table' },
   { file: 'tabs.html', readme: 'Tabs', architecture: 'Tabs' },
 ]
 
