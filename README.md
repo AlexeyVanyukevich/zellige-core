@@ -1,7 +1,7 @@
 # @zellige/core
 
 Design tokens, CSS and reference markup for the zellige component kit: Button, Field, Radio
-group, Checkbox, Card, Notice, Empty / Loading / Trouble, Badge, Dialog, Tabs and Prose. No
+group, Checkbox, Card, Notice, Empty / Loading / Trouble, Badge, Dialog, Tabs, Table and Prose. No
 JavaScript and no framework. The React binding, `@zellige/react`, renders the same markup and lives
 in its own repository.
 
@@ -33,6 +33,10 @@ behaviour. Render Markdown inside a `.zl-prose` container and leave its elements
 but put each `table` and each `pre` alone in `<div class="zl-prose__scroll" role="group"
 tabindex="0" aria-label="Table">` (or `"Code block"`), which the CSS does not add, as
 `contract/prose.html` shows; its `document` example shows the strikethrough (`del`) markup, its `footnotes` example shows the footnote markup and its `task-list` example the task-list markup.
+A table takes the class `zl-table`, its caption `zl-table__caption`, a figures column
+`zl-table__figure` and the compact density `zl-table--compact`; the optional `zl-table__scroll`
+wrapper is a named `group` with `tabindex="0"`, labelled by the caption through `aria-labelledby`,
+as `contract/table.html` shows.
 
 ### Theming
 
